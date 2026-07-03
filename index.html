@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Solución — Prueba Auxiliar Logístico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt-950:#101317;
+    --asphalt-900:#181c21;
+    --asphalt-800:#20252b;
+    --asphalt-700:#2a3038;
+    --line:#333a42;
+    --amber:#ffb020;
+    --amber-dim:#8a6420;
+    --text:#eceff2;
+    --muted:#8b939c;
+    --green:#35c48c;
+    --yellow:#f2c94c;
+    --orange:#f2842c;
+    --red:#e4483c;
+    --font-display:'Big Shoulders Display', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--asphalt-950);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.5;
+    background-image:
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px 100px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:56px 28px 40px;
+    border-bottom:1px solid var(--line);
+    background:
+      linear-gradient(180deg, rgba(255,176,32,0.05), transparent 60%),
+      repeating-linear-gradient(90deg, transparent 0 78px, rgba(255,255,255,0.028) 78px 82px);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:6px;
+    background:repeating-linear-gradient(90deg, var(--amber) 0 34px, transparent 34px 64px);
+    opacity:0.55;
+  }
+  .hero-inner{max-width:1180px; margin:0 auto;}
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:.16em; color:var(--amber);
+    text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:"●"; font-size:10px; animation:blink 1.8s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+  h1{
+    font-family:var(--font-display); font-weight:800; font-size:clamp(34px,5.2vw,58px);
+    line-height:0.98; letter-spacing:-.01em; text-transform:uppercase; max-width:820px;
+  }
+  h1 span{color:var(--amber);}
+  .subtitle{color:var(--muted); font-size:15.5px; max-width:640px; margin-top:14px;}
+
+  .kpi-row{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:36px;
+  }
+  .kpi{
+    background:var(--asphalt-900); border:1px solid var(--line); border-radius:4px;
+    padding:18px 18px 16px; position:relative;
+  }
+  .kpi::before{
+    content:attr(data-tag); position:absolute; top:10px; right:12px;
+    font-family:var(--font-mono); font-size:10px; color:var(--muted); letter-spacing:.08em;
+  }
+  .kpi-label{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; margin-bottom:8px;}
+  .kpi-value{
+    font-family:var(--font-mono); font-weight:600; font-size:36px; letter-spacing:-.01em;
+  }
+  .kpi-value small{font-size:16px; color:var(--muted); font-weight:400;}
+  .kpi.cumple .kpi-value{color:var(--green);}
+  .kpi.alerta .kpi-value{color:var(--red);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0 0;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px;}
+  .sec-num{
+    font-family:var(--font-mono); color:var(--amber); font-size:14px; border:1px solid var(--amber-dim);
+    padding:2px 8px; border-radius:3px; flex-shrink:0;
+  }
+  h2{font-family:var(--font-display); font-weight:700; font-size:clamp(24px,3vw,32px); text-transform:uppercase; letter-spacing:-.005em;}
+  .sec-intro{color:var(--muted); max-width:760px; margin:14px 0 30px; font-size:15px;}
+  .sec-intro b{color:var(--text); font-weight:600;}
+
+  .card{
+    background:var(--asphalt-900); border:1px solid var(--line); border-radius:6px; padding:26px;
+  }
+
+  /* ---------- Q1: formula demo ---------- */
+  .formula-box{
+    font-family:var(--font-mono); background:var(--asphalt-950); border:1px solid var(--amber-dim);
+    border-radius:4px; padding:16px 18px; color:var(--amber); font-size:15px; overflow-x:auto;
+    margin-bottom:20px; white-space:nowrap;
+  }
+  .formula-box .fn{color:#ffd479;}
+  .demo-grid{display:grid; grid-template-columns:260px 1fr; gap:24px; align-items:start;}
+  @media(max-width:760px){.demo-grid{grid-template-columns:1fr;}}
+  select{
+    width:100%; background:var(--asphalt-950); color:var(--text); border:1px solid var(--line);
+    border-radius:4px; padding:10px 12px; font-family:var(--font-mono); font-size:14px;
+  }
+  .demo-label{font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:8px; display:block;}
+  .lookup-flow{display:flex; flex-direction:column; gap:10px;}
+  .lookup-step{
+    display:grid; grid-template-columns:26px 1fr auto; gap:12px; align-items:center;
+    background:var(--asphalt-950); border:1px solid var(--line); border-radius:4px; padding:12px 14px;
+    transition:border-color .25s, background .25s;
+  }
+  .lookup-step.active{border-color:var(--amber); background:rgba(255,176,32,0.06);}
+  .step-idx{
+    font-family:var(--font-mono); font-size:11px; color:var(--muted); width:26px; height:26px;
+    border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .lookup-step.active .step-idx{border-color:var(--amber); color:var(--amber);}
+  .step-text{font-size:13.5px; color:var(--muted);}
+  .lookup-step.active .step-text{color:var(--text);}
+  .step-val{font-family:var(--font-mono); font-size:13.5px; color:var(--text); font-weight:600;}
+  .result-banner{
+    margin-top:16px; padding:16px 18px; border-radius:4px; border:1px solid var(--green);
+    background:rgba(53,196,140,0.08); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+  }
+  .result-banner .rl{font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted);}
+  .result-banner .rv{font-family:var(--font-mono); font-size:17px; color:var(--green); font-weight:600;}
+
+  /* ---------- Q2: classification legend + gauge bars ---------- */
+  .legend{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px;}
+  .legend-item{
+    display:flex; align-items:center; gap:8px; background:var(--asphalt-900); border:1px solid var(--line);
+    border-radius:4px; padding:9px 13px; font-size:12.5px;
+  }
+  .dot{width:9px; height:9px; border-radius:50%; flex-shrink:0;}
+  .legend-item b{font-family:var(--font-mono); margin-left:2px;}
+
+  .controls{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;}
+  .controls input[type=text]{
+    flex:1; min-width:180px; background:var(--asphalt-950); border:1px solid var(--line); color:var(--text);
+    padding:10px 12px; border-radius:4px; font-family:var(--font-body); font-size:13.5px;
+  }
+  .chip{
+    font-family:var(--font-mono); font-size:12px; padding:9px 13px; border-radius:4px; border:1px solid var(--line);
+    background:var(--asphalt-950); color:var(--muted); cursor:pointer; transition:all .15s;
+  }
+  .chip.active{border-color:var(--amber); color:var(--amber); background:rgba(255,176,32,0.08);}
+
+  .fleet-list{display:flex; flex-direction:column; gap:6px;}
+  .veh-row{
+    display:grid; grid-template-columns:74px 1fr 190px 90px 100px; gap:14px; align-items:center;
+    padding:10px 14px; border:1px solid var(--line); border-radius:4px; background:var(--asphalt-900);
+  }
+  @media(max-width:820px){.veh-row{grid-template-columns:64px 1fr; grid-template-areas:"placa cond" "gauge gauge" "km class"; row-gap:6px;}
+    .veh-row .plate{grid-area:placa;} .veh-row .cond{grid-area:cond;} .veh-row .gauge-wrap{grid-area:gauge;}
+    .veh-row .kmval{grid-area:km;} .veh-row .badge{grid-area:class; justify-self:end;}}
+  .veh-row .plate{font-family:var(--font-mono); font-weight:600; font-size:13px; color:var(--amber);}
+  .veh-row .cond{font-size:12.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .gauge-wrap{position:relative; height:8px; background:var(--asphalt-950); border-radius:4px; overflow:visible;}
+  .gauge-fill{position:absolute; left:0; top:0; bottom:0; border-radius:4px;}
+  .gauge-meta{position:absolute; left:100%; top:-4px; bottom:-4px; width:2px; background:var(--text); opacity:.5;}
+  .veh-row .kmval{font-family:var(--font-mono); font-size:12.5px; text-align:right;}
+  .badge{
+    font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+    padding:4px 9px; border-radius:20px; text-align:center; font-weight:600;
+  }
+  .badge.cumple{background:rgba(53,196,140,.15); color:var(--green); border:1px solid var(--green);}
+  .badge.leve{background:rgba(242,201,76,.15); color:var(--yellow); border:1px solid var(--yellow);}
+  .badge.moderado{background:rgba(242,132,44,.15); color:var(--orange); border:1px solid var(--orange);}
+  .badge.critico{background:rgba(228,72,60,.15); color:var(--red); border:1px solid var(--red);}
+  .empty-note{color:var(--muted); font-size:13px; text-align:center; padding:30px 0; display:none;}
+
+  /* criteria table */
+  .criteria-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:34px 0 8px;}
+  @media(max-width:820px){.criteria-grid{grid-template-columns:1fr 1fr;}}
+  .crit-card{border-radius:5px; padding:16px; border:1px solid var(--line); background:var(--asphalt-900); border-top:3px solid var(--line);}
+  .crit-card.cumple{border-top-color:var(--green);}
+  .crit-card.leve{border-top-color:var(--yellow);}
+  .crit-card.moderado{border-top-color:var(--orange);}
+  .crit-card.critico{border-top-color:var(--red);}
+  .crit-card .ct{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:6px;}
+  .crit-card .cr{font-family:var(--font-mono); font-size:19px; font-weight:600; margin-bottom:4px;}
+  .crit-card .cn{font-size:12px; color:var(--muted);}
+
+  /* ---------- Q3 / Q4 written answers ---------- */
+  .answer-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media(max-width:820px){.answer-grid{grid-template-columns:1fr;}}
+  .factor-card{
+    background:var(--asphalt-900); border:1px solid var(--line); border-left:3px solid var(--amber);
+    border-radius:4px; padding:16px 18px;
+  }
+  .factor-card h4{font-size:14px; margin-bottom:6px; font-weight:600;}
+  .factor-card p{font-size:13px; color:var(--muted);}
+
+  .indicator-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px;}
+  @media(max-width:820px){.indicator-strip{grid-template-columns:1fr 1fr;}}
+  .ind{background:var(--asphalt-950); border:1px solid var(--line); border-radius:4px; padding:14px;}
+  .ind .il{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+  .ind .iv{font-family:var(--font-mono); font-size:20px; color:var(--amber); font-weight:600;}
+  .ind .iu{font-size:11px; color:var(--muted);}
+
+  .timeline{border-left:2px solid var(--line); margin-left:6px; padding-left:22px; display:flex; flex-direction:column; gap:22px;}
+  .tl-item{position:relative;}
+  .tl-item::before{content:""; position:absolute; left:-28px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 3px var(--asphalt-950);}
+  .tl-item h4{font-size:14px; font-weight:600; margin-bottom:4px;}
+  .tl-item .tl-when{font-family:var(--font-mono); font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px; display:block;}
+  .tl-item p{font-size:13px; color:var(--muted);}
+
+  footer{margin-top:80px; padding-top:24px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-family:var(--font-mono);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Torre de control · Despacho de flota</div>
+    <h1>Panel de solución<br><span>Prueba auxiliar logístico</span></h1>
+    <p class="subtitle">Cruce de placas con conductores y análisis de cumplimiento de la meta mensual de 6.200&nbsp;km sobre 40 vehículos de la flota, con clasificación de incumplimiento y plan de seguimiento diario.</p>
+
+    <div class="kpi-row">
+      <div class="kpi" data-tag="P2.1"><div class="kpi-label">Cumplimiento meta</div><div class="kpi-value" id="kpiCumplimiento">—<small>%</small></div></div>
+      <div class="kpi cumple" data-tag="flota"><div class="kpi-value" id="kpiCumplenAbs">—</div><div class="kpi-label" style="margin-top:8px;">vehículos ≥ 6.200 km</div></div>
+      <div class="kpi alerta" data-tag="flota"><div class="kpi-value" id="kpiNoCumplenAbs">—</div><div class="kpi-label" style="margin-top:8px;">vehículos bajo meta</div></div>
+      <div class="kpi" data-tag="prom"><div class="kpi-label">Promedio flota</div><div class="kpi-value" id="kpiPromedio">—<small>km</small></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- PREGUNTA 1 -->
+  <section id="q1">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Fórmula para relacionar placa y conductor</h2></div>
+    <p class="sec-intro">La hoja <b>DATA</b> trae el kilometraje por placa y la hoja <b>NOMBRE DE CONDUCTORES</b> trae el conductor asignado a cada placa. Para relacionarlas se usa una búsqueda vertical por la placa como llave común.</p>
+
+    <div class="card">
+      <div class="formula-box"><span class="fn">=BUSCARV</span>(A2; 'NOMBRE DE CONDUCTORES'!$A:$B; 2; FALSO)<br><span style="color:#5c6570">// equivalente en inglés: =VLOOKUP(A2, 'NOMBRE DE CONDUCTORES'!$A:$B, 2, FALSE)</span></div>
+      <p style="font-size:13.5px; color:var(--muted); margin-bottom:22px;">
+        También es válido con <span style="color:var(--text);font-family:var(--font-mono);">=INDICE(COINCIDIR())</span> / <span style="color:var(--text);font-family:var(--font-mono);">=INDEX(MATCH())</span> —más estable si se reordenan columnas— o <span style="color:var(--text);font-family:var(--font-mono);">=BUSCARX()</span> / <span style="color:var(--text);font-family:var(--font-mono);">=XLOOKUP()</span> en versiones recientes de Excel. El argumento <b style="color:var(--text)">FALSO</b> es clave: exige coincidencia exacta de placa.
+      </p>
+
+      <div class="demo-grid">
+        <div>
+          <span class="demo-label">Probar la búsqueda con una placa</span>
+          <select id="plateSelect"></select>
+        </div>
+        <div>
+          <div class="lookup-flow">
+            <div class="lookup-step" id="step1"><div class="step-idx">1</div><div class="step-text">Buscar valor — placa en hoja DATA</div><div class="step-val" id="v1">—</div></div>
+            <div class="lookup-step" id="step2"><div class="step-idx">2</div><div class="step-text">Rastrear en hoja NOMBRE DE CONDUCTORES</div><div class="step-val" id="v2">—</div></div>
+            <div class="lookup-step" id="step3"><div class="step-idx">3</div><div class="step-text">Devolver columna 2 (NomConductor)</div><div class="step-val" id="v3">—</div></div>
+          </div>
+          <div class="result-banner">
+            <span class="rl">Conductor asignado</span>
+            <span class="rv" id="resultConductor">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTA 2 -->
+  <section id="q2">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Análisis de cumplimiento de meta (6.200 km/mes)</h2></div>
+    <p class="sec-intro">Cada vehículo se clasifica según el <b>porcentaje de la meta alcanzado</b>. Filtra, busca o cambia el criterio para explorar la flota completa (40 vehículos, ordenados de mayor a menor kilometraje).</p>
+
+    <div class="criteria-grid">
+      <div class="crit-card cumple"><div class="ct">Cumple</div><div class="cr">≥ 100%</div><div class="cn" id="cCumple">— vehículos</div></div>
+      <div class="crit-card leve"><div class="ct">Incumplimiento leve</div><div class="cr">90 – 99,9%</div><div class="cn" id="cLeve">— vehículos</div></div>
+      <div class="crit-card moderado"><div class="ct">Incumplimiento moderado</div><div class="cr">75 – 89,9%</div><div class="cn" id="cModerado">— vehículos</div></div>
+      <div class="crit-card critico"><div class="ct">Incumplimiento crítico</div><div class="cr">&lt; 75%</div><div class="cn" id="cCritico">— vehículos</div></div>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin:10px 0 30px;">Criterio de clasificación: la brecha frente a la meta indica qué tan lejos está el vehículo de una causa puntual (leve) frente a un problema estructural que requiere intervención inmediata (crítico) — mismo principio de un semáforo de gestión por excepción.</p>
+
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="Buscar por placa o conductor…">
+      <div class="chip active" data-filter="todos">Todos (40)</div>
+      <div class="chip" data-filter="cumple">Cumple</div>
+      <div class="chip" data-filter="leve">Leve</div>
+      <div class="chip" data-filter="moderado">Moderado</div>
+      <div class="chip" data-filter="critico">Crítico</div>
+    </div>
+
+    <div class="fleet-list" id="fleetList"></div>
+    <div class="empty-note" id="emptyNote">Sin resultados para ese filtro/búsqueda.</div>
+  </section>
+
+  <!-- PREGUNTA 3: factores -->
+  <section id="q3">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Factores que pueden afectar el rendimiento</h2></div>
+    <p class="sec-intro">Causas más probables del bajo kilometraje en un contexto de transporte y despacho, de mayor a menor frecuencia observada en operación:</p>
+    <div class="answer-grid">
+      <div class="factor-card"><h4>Disponibilidad del vehículo</h4><p>Mantenimientos correctivos o preventivos, varadas, siniestros o trámites (SOAT, revisión técnico-mecánica) que sacan el vehículo de circulación varios días del mes.</p></div>
+      <div class="factor-card"><h4>Asignación y planeación de rutas</h4><p>Rutas cortas o urbanas frente a rutas troncales largas, recorridos duplicados, mala secuenciación de entregas o zonificación desbalanceada entre vehículos.</p></div>
+      <div class="factor-card"><h4>Disponibilidad de carga/demanda</h4><p>Baja demanda de pedidos en la zona asignada, estacionalidad del negocio o vehículos usados como respaldo/reserva que no operan a diario.</p></div>
+      <div class="factor-card"><h4>Factor conductor</h4><p>Ausentismo, incapacidades, rotación de personal, vehículo sin conductor fijo asignado o conductor nuevo aún en curva de aprendizaje de la ruta.</p></div>
+      <div class="factor-card"><h4>Condiciones externas de vía</h4><p>Restricciones de circulación (pico y placa), congestión, cierres viales, clima adverso o estado de las vías en zonas rurales que reducen el kilometraje productivo diario.</p></div>
+      <div class="factor-card"><h4>Antigüedad en la flota</h4><p>Vehículos de ingreso reciente que solo operaron una fracción del mes y por tanto no alcanzan a acumular el kilometraje completo de la meta.</p></div>
+    </div>
+  </section>
+
+  <!-- PREGUNTA 4: seguimiento diario -->
+  <section id="q4">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Esquema de seguimiento diario</h2></div>
+    <p class="sec-intro">Meta mensual prorrateada a control diario, para detectar desviaciones a tiempo y actuar antes del cierre de mes (asumiendo ~24 días operativos/mes):</p>
+
+    <div class="indicator-strip">
+      <div class="ind"><div class="il">Meta diaria / vehículo</div><div class="iv">~258</div><div class="iu">km/día (6.200 ÷ 24)</div></div>
+      <div class="ind"><div class="il">Avance acumulado</div><div class="iv">% real</div><div class="iu">vs. curva meta esperada</div></div>
+      <div class="ind"><div class="il">Semáforo por vehículo</div><div class="iv">🟢🟡🔴</div><div class="iu">verde / alerta / crítico</div></div>
+      <div class="ind"><div class="il">Alertas automáticas</div><div class="iv">&lt; 80%</div><div class="iu">del avance esperado a la fecha</div></div>
+    </div>
+
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-when">Diario</span><h4>Reporte de kilometraje (GPS/telemetría u odómetro)</h4><p>Captura del recorrido del día por placa y comparación automática contra la meta diaria prorrateada; identifica desviaciones el mismo día en que ocurren.</p></div>
+        <div class="tl-item"><span class="tl-when">Diario</span><h4>Tablero de control con semáforo</h4><p>Vista consolidada de toda la flota (como la de este panel) clasificando cada vehículo por avance real vs. esperado, priorizando la atención en los vehículos en rojo.</p></div>
+        <div class="tl-item"><span class="tl-when">Diario</span><h4>Bitácora de novedades</h4><p>Registro de la causa de cualquier vehículo por debajo de meta (mantenimiento, falta de carga, ausentismo, vía) para distinguir causas puntuales de estructurales.</p></div>
+        <div class="tl-item"><span class="tl-when">Semanal</span><h4>Reunión de despacho con conductores en alerta</h4><p>Revisión corta de los vehículos en amarillo/rojo de la semana y definición de acción correctiva concreta (reasignación de ruta, mantenimiento, refuerzo de carga).</p></div>
+        <div class="tl-item"><span class="tl-when">Cierre de mes</span><h4>Análisis de tendencia y plan correctivo</h4><p>Comparación mes contra mes por vehículo/conductor para identificar patrones recurrentes y ajustar la meta o la asignación de flota del siguiente periodo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>DATA · NOMBRE DE CONDUCTORES · 40 vehículos</span>
+    <span>Meta mensual: 6.200 km</span>
+  </footer>
+</div>
+
+<script>
+const FLEET = [{"placa": "NUV350", "km": 6825, "conductor": "DELGADO HERNANDEZ JUAN PABLO"}, {"placa": "LUW742", "km": 6821, "conductor": "URQUIJO ALVAREZ PEDRO ENRIQUE"}, {"placa": "LQK011", "km": 6714, "conductor": "PUELLO PEREZ ERIKA PATRICIA"}, {"placa": "LJV454", "km": 6617, "conductor": "RODRIGUEZ HERNANDEZ FREDY ALBERTO"}, {"placa": "LJV453", "km": 6196, "conductor": "HERNANDEZ AYALA WILLIAM FERNANDO"}, {"placa": "LQK005", "km": 6117, "conductor": "CALVO SERRATO CESAR AUGUSTO"}, {"placa": "NUU668", "km": 6103, "conductor": "ESQUIVEL DIAZ SOCRATES"}, {"placa": "LQK008", "km": 6085, "conductor": "ORDUÑA NAVARRO FLABIO"}, {"placa": "LUW752", "km": 6030, "conductor": "MARTINEZ OSORIO JOSE ALFREDO"}, {"placa": "NUU666", "km": 5958, "conductor": "RODRIGUEZ REYES GIOVANY ARMANDO"}, {"placa": "NHQ306", "km": 5889, "conductor": "GIRALDO GUTIERREZ WILLIAM"}, {"placa": "LUW750", "km": 5821, "conductor": "NIETO SALDANA JOSE ARMANDO"}, {"placa": "LRN503", "km": 5768, "conductor": "TIJARO TINJACA LUIS EDUARDO"}, {"placa": "NHQ308", "km": 5534, "conductor": "DIAZ  PEDRAZA SANTIAGO"}, {"placa": "NHQ231", "km": 5367, "conductor": "SANCHEZ VISBAL CARLOS HERNANDO"}, {"placa": "NHQ358", "km": 5307, "conductor": "RAMIREZ PAEZ FRANCISCO"}, {"placa": "LUW802", "km": 5273, "conductor": "ZAPATA HENAO JUAN ALBERTO"}, {"placa": "LUW751", "km": 5269, "conductor": "GONZALEZ SILVA CARLOS ANDRES"}, {"placa": "LPY940", "km": 5262, "conductor": "ALVARADO HERNANDEZ JESUS"}, {"placa": "LUW740", "km": 5252, "conductor": "APONTE PINZON JOVANNI ALFONSO"}, {"placa": "LUW713", "km": 5012, "conductor": "MANOSALVA PAEZ JUAN FRANCISCO"}, {"placa": "NHQ307", "km": 4911, "conductor": "CASTELLANOS REPIZO EDGAR AUGUSTO"}, {"placa": "NUU664", "km": 4879, "conductor": "ESPINOSA CARMONA OSCAR DE JESUS"}, {"placa": "NHQ357", "km": 4841, "conductor": "NITOLA TORRES EDGAR OCTAVIO"}, {"placa": "NUV375", "km": 4725, "conductor": "CARDONA GUERRA MICHEL SMID"}, {"placa": "LUW716", "km": 4449, "conductor": "RODRIGUEZ ROZO JORGE ENRIQUE"}, {"placa": "LUW808", "km": 4371, "conductor": "JURADO  MEDINA HARISON ANDRES"}, {"placa": "LUW805", "km": 4246, "conductor": "MONTAÑO RODRIGUEZ JOSE SANTIAGO"}, {"placa": "LRN599", "km": 4233, "conductor": "RAMIREZ ANGEL PEDRO PABLO"}, {"placa": "LUW741", "km": 4223, "conductor": "CUELLO OTERO LUIS ALFONSO"}, {"placa": "NUV351", "km": 3763, "conductor": "MOLINA VARGAS VICTOR JOSE"}, {"placa": "NUV352", "km": 3348, "conductor": "CASTELLANOS OBANDO CARLOS ORLANDO"}, {"placa": "NUV372", "km": 3271, "conductor": "PEREZ GRACIA BENNI ALBERTO"}, {"placa": "NUV374", "km": 3184, "conductor": "SEGURA BARREIRO ORLANDO"}, {"placa": "NUV353", "km": 3128, "conductor": "CASTILLA MARTINEZ REINALDO"}, {"placa": "NUV539", "km": 2885, "conductor": "LOZANO TIQUE LUIS ENRIQUE"}, {"placa": "NUV383", "km": 2599, "conductor": "AVENDAÑO  CORREDOR RODRIGO"}, {"placa": "NUV505", "km": 1847, "conductor": "MARTINEZ  ORTEGA CHARLES ALEXIX"}, {"placa": "NUV521", "km": 1840, "conductor": "RAMIREZ MALDONADO CARLOS ARTURO"}, {"placa": "NUV617", "km": 1722, "conductor": "BALLESTEROS  POLO LUIS FELIPE"}];
+const GOAL = 6200;
+
+function classify(km){
+  const pct = km / GOAL * 100;
+  if (pct >= 100) return 'cumple';
+  if (pct >= 90) return 'leve';
+  if (pct >= 75) return 'moderado';
+  return 'critico';
+}
+const CLASS_LABEL = {cumple:'Cumple', leve:'Leve', moderado:'Moderado', critico:'Crítico'};
+const CLASS_COLOR = {cumple:'var(--green)', leve:'var(--yellow)', moderado:'var(--orange)', critico:'var(--red)'};
+
+const enriched = FLEET.map(v => ({...v, pct: v.km/GOAL*100, cls: classify(v.km)}));
+
+// ---- KPIs ----
+const cumplen = enriched.filter(v => v.cls === 'cumple');
+document.getElementById('kpiCumplimiento').innerHTML = (cumplen.length/enriched.length*100).toFixed(1) + '<small>%</small>';
+document.getElementById('kpiCumplenAbs').textContent = cumplen.length;
+document.getElementById('kpiNoCumplenAbs').textContent = enriched.length - cumplen.length;
+const avg = enriched.reduce((s,v)=>s+v.km,0)/enriched.length;
+document.getElementById('kpiPromedio').innerHTML = Math.round(avg).toLocaleString('es-CO') + '<small>km</small>';
+
+['cumple','leve','moderado','critico'].forEach(c=>{
+  const n = enriched.filter(v=>v.cls===c).length;
+  document.getElementById('c'+c.charAt(0).toUpperCase()+c.slice(1)).textContent = n + ' vehículos (' + (n/enriched.length*100).toFixed(0) + '%)';
+});
+
+// ---- Q1 demo ----
+const plateSelect = document.getElementById('plateSelect');
+FLEET.forEach(v=>{
+  const opt = document.createElement('option');
+  opt.value = v.placa; opt.textContent = v.placa;
+  plateSelect.appendChild(opt);
+});
+
+function runLookup(placa){
+  const rec = FLEET.find(v=>v.placa===placa);
+  document.getElementById('v1').textContent = placa + ' (' + rec.km.toLocaleString('es-CO') + ' km)';
+  document.getElementById('v2').textContent = 'fila hallada ✓';
+  document.getElementById('v3').textContent = rec.conductor;
+  document.getElementById('resultConductor').textContent = rec.conductor;
+  ['step1','step2','step3'].forEach((id,i)=>{
+    const el = document.getElementById(id);
+    el.classList.remove('active');
+    setTimeout(()=>el.classList.add('active'), i*220);
+  });
+}
+plateSelect.addEventListener('change', e=>runLookup(e.target.value));
+plateSelect.value = FLEET[0].placa;
+runLookup(FLEET[0].placa);
+
+// ---- Q2 fleet list ----
+const maxKm = Math.max(...enriched.map(v=>v.km), GOAL);
+const listEl = document.getElementById('fleetList');
+const emptyNote = document.getElementById('emptyNote');
+let currentFilter = 'todos';
+let currentSearch = '';
+
+function renderList(){
+  const term = currentSearch.trim().toUpperCase();
+  const filtered = enriched.filter(v=>{
+    const matchFilter = currentFilter==='todos' || v.cls===currentFilter;
+    const matchSearch = !term || v.placa.includes(term) || v.conductor.toUpperCase().includes(term);
+    return matchFilter && matchSearch;
+  });
+  listEl.innerHTML = '';
+  emptyNote.style.display = filtered.length ? 'none' : 'block';
+  filtered.forEach(v=>{
+    const row = document.createElement('div');
+    row.className = 'veh-row';
+    const fillPct = Math.min(v.km/maxKm*100, 100);
+    const metaPct = GOAL/maxKm*100;
+    row.innerHTML = `
+      <div class="plate">${v.placa}</div>
+      <div class="cond">${v.conductor}</div>
+      <div class="gauge-wrap">
+        <div class="gauge-fill" style="width:${fillPct}%; background:${CLASS_COLOR[v.cls]};"></div>
+        <div class="gauge-meta" style="left:${metaPct}%;"></div>
+      </div>
+      <div class="kmval">${v.km.toLocaleString('es-CO')} km</div>
+      <div class="badge ${v.cls}">${CLASS_LABEL[v.cls]}</div>
+    `;
+    listEl.appendChild(row);
+  });
+}
+renderList();
+
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.filter;
+    renderList();
+  });
+});
+document.getElementById('searchBox').addEventListener('input', e=>{
+  currentSearch = e.target.value;
+  renderList();
+});
+</script>
+</body>
+</html>
